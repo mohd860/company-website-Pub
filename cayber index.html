@@ -1,0 +1,1179 @@
+index.html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaMind Security | حلول الأمن السيبراني وحماية الأنظمة</title>
+  <meta name="description" content="NovaMind Security — قسم متخصص في الأمن السيبراني، اختبار الاختراق، حماية المواقع والأنظمة، وتأمين بيانات الشركات والمؤسسات." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-card: #0e1628;
+      --bg-card-hover: #131d35;
+      --border: rgba(56, 189, 248, 0.18);
+      --border-strong: rgba(16, 185, 129, 0.4);
+      --primary: #10b981;
+      --secondary: #38bdf8;
+      --accent: #22d3ee;
+      --danger: #ef4444;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --gradient: linear-gradient(135deg, #10b981 0%, #38bdf8 60%, #818cf8 100%);
+      --shadow-glow: 0 0 40px rgba(16, 185, 129, 0.16);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.75;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(129, 140, 248, 0.06) 0%, transparent 45%);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--gradient);
+      display: grid;
+      place-items: center;
+      color: #070b14;
+      font-weight: 900;
+      font-size: 1.2rem;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+    }
+
+    .logo span {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: #070b14;
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-outline {
+      background: rgba(14, 22, 40, 0.7);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 155px 0 95px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 10px var(--primary);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.25); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 34px;
+      max-width: 610px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item h3 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    .hero-visual {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .terminal-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #10b981; }
+
+    .terminal-title {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .status-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .status-card {
+      background: rgba(7, 11, 20, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-card-info strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .status-card-info small {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .status-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--primary);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    /* Sections */
+    section {
+      padding: 90px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 56px;
+    }
+
+    .section-header .subtitle {
+      color: var(--primary);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 26px;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .card ul {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card ul li {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card ul li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .process-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      text-align: center;
+    }
+
+    .step-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--secondary);
+      font-weight: 800;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+
+    .process-step h4 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .process-step p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .price-card.featured {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, var(--bg-card) 45%);
+      box-shadow: var(--shadow-glow);
+      position: relative;
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gradient);
+      color: #070b14;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 16px;
+      border-radius: 999px;
+    }
+
+    .price-card h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .price-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .price-amount {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 22px;
+    }
+
+    .price-amount span {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .price-features {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 28px;
+    }
+
+    .price-features li {
+      font-size: 0.93rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .price-features li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1.03rem;
+      font-weight: 700;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .faq-question span {
+      font-size: 1.3rem;
+      color: var(--primary);
+      transition: transform 0.25s ease;
+    }
+
+    .faq-item.active .faq-question span {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 24px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 220px;
+      padding-bottom: 20px;
+    }
+
+    /* Contact */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 40px;
+    }
+
+    .contact-info h3 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-message {
+      display: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--primary);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    footer .footer-brand {
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-grid,
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .pricing-grid,
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 76px;
+        right: -100%;
+        width: 260px;
+        height: calc(100vh - 76px);
+        background: #0a101f;
+        border-left: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px 24px;
+        gap: 22px;
+        transition: right 0.3s ease;
+      }
+
+      .nav-links.active {
+        right: 0;
+      }
+
+      .services-grid,
+      .pricing-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 130px 0 65px;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .contact-wrapper {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="#home" class="logo">
+        <div class="logo-icon">🛡️</div>
+        <div>NovaMind <span>Security</span></div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">الرئيسية (إدارة الأعمال)</a>
+        <a href="#services">خدمات الأمن</a>
+        <a href="#process">منهجية الفحص</a>
+        <a href="#pricing">الباقات</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <a href="#contact" class="btn btn-primary" style="padding: 9px 20px;">اطلب فحص أمني</a>
+      </nav>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="القائمة">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          حماية استباقية للشركات والمواقع والأنظمة
+        </div>
+        <h1>
+          احمِ أعمالك وبياناتك الرقمية مع
+          <span class="gradient-text">الأمن السيبراني المتكامل</span>
+        </h1>
+        <p>
+          نكتشف الثغرات قبل أن يستغلها المهاجمون، ونؤمّن مواقعك، خوادمك، وحسابات شركتك بخطط حماية عملية تضمن استمرارية أعمالك دون توقف أو اختراق.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">اطلب تقييم ثغرات الآن ←</a>
+          <a href="#services" class="btn btn-outline">استكشف خدمات الحماية</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3>24/7</h3>
+            <p>جاهزية استجابة للطوارئ</p>
+          </div>
+          <div class="stat-item">
+            <h3>100%</h3>
+            <p>سرية تامة لبيانات العملاء</p>
+          </div>
+          <div class="stat-item">
+            <h3>0-Trust</h3>
+            <p>معايير حماية وصلاحيات صارمة</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="dot-r"></span>
+            <span class="dot-y"></span>
+            <span class="dot-g"></span>
+          </div>
+          <div class="terminal-title">security-shield // monitor</div>
+        </div>
+
+        <div class="status-list">
+          <div class="status-card">
+            <div class="status-card-info">
+              <strong>اختبار الاختراق (Penetration Testing)</strong>
+              <small>فحص المواقع والتطبيقات واكتشاف الثغرات</small>
+            </div>
+            <span class="status-pill">مفعّل</span>
+          </div>
+
+          <div class="status-card">
+            <div class="status-card-info">
+              <strong>تأمين الخوادم وقواعد البيانات</strong>
+              <small>تشفير، جدران حماية، وضبط الصلاحيات</small>
+            </div>
+            <span class="status-pill">محمي</span>
+          </div>
+
+          <div class="status-card">
+            <div class="status-card-info">
+              <strong>النسخ الاحتياطي والتعافي</strong>
+              <small>استعادة سريعة للبيانات عند الطوارئ</small>
+            </div>
+            <span class="status-pill">جاهز</span>
+          </div>
+
+          <div class="status-card">
+            <div class="status-card-info">
+              <strong>توعية الفرق وحماية الحسابات</strong>
+              <small>منع التصيّد الاحتيالي وهجمات الهندسة الاجتماعية</small>
+            </div>
+            <span class="status-pill">نشط</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="subtitle">خدمات الأمن السيبراني</span>
+        <h2>حلول حماية شاملة لبيئة عملك الرقمية</h2>
+        <p>سواء كان لديك موقع تعريفي، متجر إلكتروني، أو نظام شركة داخلي، نقدم لك الحماية المناسبة لحجم مخاطرك.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="card">
+          <div class="card-icon">🔍</div>
+          <h3>تقييم الثغرات واختبار الاختراق</h3>
+          <p>محاكاة هجمات حقيقية بطريقة آمنة لاكتشاف نقاط الضعف في مواقعك وتطبيقاتك قبل استغلالها.</p>
+          <ul>
+            <li>فحص ثغرات الويب وواجهات البرمجة (API)</li>
+            <li>تقرير فني مفصل بمستوى الخطورة</li>
+            <li>إرشادات واضحة لإغلاق كل ثغرة</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔒</div>
+          <h3>تأمين الخوادم والشبكات</h3>
+          <p>ضبط إعدادات الاستضافة، جدران الحماية، وشهادات التشفير لمنع الوصول غير المصرح به.</p>
+          <ul>
+            <li>إعداد جدران الحماية (WAF & Firewall)</li>
+            <li>تأمين قواعد البيانات وتقييد الصلاحيات</li>
+            <li>الحماية من هجمات حجب الخدمة (DDoS)</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💾</div>
+          <h3>النسخ الاحتياطي والاستجابة للحوادث</h3>
+          <p>خطط جاهزة للتعامل مع أي اختراق أو عطل مفاجئ واستعادة عملك بأقل خسائر ممكنة.</p>
+          <ul>
+            <li>إعداد نسخ احتياطي تلقائي ومشفر</li>
+            <li>تحليل الاختراق وإزالة البرمجيات الخبيثة</li>
+            <li>خطط استمرارية الأعمال والتعافي السريع</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section id="process">
+    <div class="container">
+      <div class="section-header">
+        <span class="subtitle">منهجية العمل</span>
+        <h2>أربع مراحل لتأمين أنظمتك بالكامل</h2>
+        <p>خطوات واضحة ومنظمة تضمن لك حماية حقيقية وتوثيقاً كاملاً لحالة الأمان.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step">
+          <span class="step-badge">المرحلة 1</span>
+          <h4>تحديد النطاق والأصول</h4>
+          <p>نحصر المواقع، الخوادم، الحسابات، والبيانات الحساسة المطلوب حمايتها.</p>
+        </div>
+
+        <div class="process-step">
+          <span class="step-badge">المرحلة 2</span>
+          <h4>الفحص واكتشاف الثغرات</h4>
+          <p>نجري فحوصات آلية ويدوية دقيقة لاكتشاف أي نقاط ضعف أمنية.</p>
+        </div>
+
+        <div class="process-step">
+          <span class="step-badge">المرحلة 3</span>
+          <h4>المعالجة والتأمين</h4>
+          <p>نساعدك في إغلاق الثغرات، تشديد الصلاحيات، وتفعيل طبقات الحماية.</p>
+        </div>
+
+        <div class="process-step">
+          <span class="step-badge">المرحلة 4</span>
+          <h4>المتابعة والتقرير النهائي</h4>
+          <p>نعيد الاختبار للتأكد من إغلاق الثغرات ونسلمك تقريراً نهائياً واضحاً.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <span class="subtitle">باقات الحماية</span>
+        <h2>خطط أمنية تناسب مختلف الأعمال</h2>
+        <p>اختر مستوى الحماية المناسب لموقعك أو مؤسستك أو اطلب خطة مخصصة.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <h3>باقة الفحص الأساسي</h3>
+            <p class="price-desc">مناسبة للمواقع التعريفية والمتاجر الصغيرة للتأكد من سلامتها من الثغرات الشائعة.</p>
+            <div class="price-amount">$199 <span>/ فحص</span></div>
+            <ul class="price-features">
+              <li>فحص شامل للثغرات الشائعة في الموقع</li>
+              <li>تأمين شهادات SSL وإعدادات الحماية الأساسية</li>
+              <li>تقرير مبسط بأهم التوصيات</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-outline">اطلب الباقة</a>
+        </div>
+
+        <div class="price-card featured">
+          <span class="popular-tag">الأكثر طلباً</span>
+          <div>
+            <h3>باقة التأمين المتكامل</h3>
+            <p class="price-desc">للشركات والمنصات التي تتعامل مع بيانات عملاء ومدفوعات إلكترونية.</p>
+            <div class="price-amount">$499 <span>/ مشروع</span></div>
+            <ul class="price-features">
+              <li>اختبار اختراق يدوي وآلي متكامل</li>
+              <li>تأمين الخادم وجدار الحماية وقاعدة البيانات</li>
+              <li>إعداد نسخ احتياطي تلقائي ومشفر</li>
+              <li>إعادة فحص بعد الإصلاح للتأكيد</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-primary">ابدأ الآن</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <h3>باقة المؤسسات</h3>
+            <p class="price-desc">حماية شاملة واستشارات أمنية مستمرة للشركات والأنظمة الحساسة.</p>
+            <div class="price-amount">مخصص <span>/ حسب النطاق</span></div>
+            <ul class="price-features">
+              <li>تقييم أمني شامل للشبكة والأنظمة الداخلية</li>
+              <li>تدريب الموظفين على مواجهة التصيّد الاحتيالي</li>
+              <li>خطط استجابة للطوارئ ومراقبة دورية</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-outline">تواصل لعرض سعر</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="subtitle">الأسئلة الشائعة</span>
+        <h2>معلومات تهمك قبل طلب الفحص الأمني</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            هل يؤثر اختبار الاختراق أو الفحص الأمني على عمل الموقع؟
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            يتم إجراء الفحوصات بعناية تامة وفي أوقات مناسبة لتجنب أي توقف أو تأثير على تجربة الزوار وبيانات العملاء.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            كيف تضمنون سرية بيانات شركتي بعد الفحص؟
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            نلتزم بسياسة سرية صارمة؛ جميع التقارير ونتائج الفحص تُسلّم حصرياً لصاحب الصلاحية وتُحذف النسخ المؤقتة فور انتهاء المهمة.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            ماذا لو كان موقعي قد تعرض للاختراق بالفعل؟
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            يمكنك التواصل معنا فوراً لتقييم الحالة، إيقاف مصدر الاختراق، تنظيف الملفات المصابة، وتأمين الموقع لمنع تكرار الهجوم.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h3>اطلب استشارة أو فحصاً أمنياً الآن</h3>
+          <p>أرسل تفاصيل موقعك أو نظامك وسنتواصل معك لتحديد مستوى الحماية المناسب لك.</p>
+
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <strong>البريد الإلكتروني الأمني</strong>
+              <div style="color: var(--text-muted); font-size: 0.94rem;">security@novamind-ai.com</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">🛡️</div>
+            <div>
+              <strong>السرية والخصوصية</strong>
+              <div style="color: var(--text-muted); font-size: 0.94rem;">تواصل مشفر وسرية تامة لجميع الطلبات</div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">الاسم الكامل</label>
+            <input type="text" id="name" class="form-control" placeholder="مثال: محمد الصلوي" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">البريد الإلكتروني</label>
+            <input type="email" id="email" class="form-control" placeholder="name@company.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="service">نوع الخدمة المطلوبة</label>
+            <select id="service" class="form-control">
+              <option value="pentest">اختبار اختراق وتقييم ثغرات</option>
+              <option value="hardening">تأمين موقع أو خادم</option>
+              <option value="incident">استجابة لحادث أو اختراق حالي</option>
+              <option value="backup">نسخ احتياطي وحماية بيانات</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">تفاصيل الطلب</label>
+            <textarea id="message" class="form-control" placeholder="اذكر رابط الموقع أو نوع النظام وما الذي تحتاج لتأمينه..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال الطلب الأمني</button>
+          <div class="form-message" id="formMessage">
+            تم استلام طلبك بنجاح! سيتواصل معك فريق الأمن السيبراني في أقرب وقت.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand">NovaMind Security</div>
+      <p>© <span id="year"></span> جميع الحقوق محفوظة — قسم الأمن السيبراني وحماية الأنظمة.</p>
+    </div>
+  </footer>
+
+  <script>
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    mobileToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.parentElement;
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formMessage.style.display = 'block';
+      contactForm.reset();
+      setTimeout(() => {
+        formMessage.style.display = 'none';
+      }, 5000);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+            </html>
