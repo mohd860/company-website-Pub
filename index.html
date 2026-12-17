@@ -1,0 +1,1304 @@
+index.html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaMind AI | حلول الذكاء الاصطناعي والبرمجيات والأمن السيبراني</title>
+  <meta name="description" content="NovaMind AI — وكالة تقنية متخصصة في تطوير المواقع، الأنظمة البرمجية المخصصة، حلول الذكاء الاصطناعي، والأمن السيبراني للشركات والمؤسسات." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-card: #0e1628;
+      --bg-card-hover: #131d35;
+      --border: rgba(99, 102, 241, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --primary: #38bdf8;
+      --secondary: #818cf8;
+      --accent: #22d3ee;
+      --success: #10b981;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);
+      --shadow-glow: 0 0 40px rgba(56, 189, 248, 0.15);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.75;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(192, 132, 252, 0.06) 0%, transparent 45%);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(7, 11, 20, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--gradient);
+      display: grid;
+      place-items: center;
+      color: #070b14;
+      font-weight: 900;
+      font-size: 1.2rem;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+    }
+
+    .logo span {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: #070b14;
+      box-shadow: 0 8px 25px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-outline {
+      background: rgba(14, 22, 40, 0.7);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 155px 0 95px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.25); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.45rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      margin-bottom: 34px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item h3 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    .hero-visual {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .terminal-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #10b981; }
+
+    .terminal-title {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .status-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .status-card {
+      background: rgba(7, 11, 20, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-card-info strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .status-card-info small {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .status-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    /* Section Styling */
+    section {
+      padding: 90px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+
+    .section-header .subtitle {
+      color: var(--primary);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 26px;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.28rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    .card ul {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card ul li {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card ul li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* About / Why Us */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .feature-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      transition: var(--transition);
+    }
+
+    .feature-box:hover {
+      border-color: var(--border-strong);
+    }
+
+    .feature-num {
+      min-width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--gradient);
+      color: #070b14;
+      font-weight: 900;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .feature-box h4 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .feature-box p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .process-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      text-align: center;
+      position: relative;
+    }
+
+    .step-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--secondary);
+      font-weight: 800;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+
+    .process-step h4 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .process-step p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .price-card.featured {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, var(--bg-card) 45%);
+      box-shadow: var(--shadow-glow);
+      position: relative;
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gradient);
+      color: #070b14;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 16px;
+      border-radius: 999px;
+    }
+
+    .price-card h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .price-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .price-amount {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 22px;
+    }
+
+    .price-amount span {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .price-features {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 28px;
+    }
+
+    .price-features li {
+      font-size: 0.93rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .price-features li::before {
+      content: "✓";
+      color: var(--success);
+      font-weight: 900;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1.03rem;
+      font-weight: 700;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .faq-question span {
+      font-size: 1.3rem;
+      color: var(--primary);
+      transition: transform 0.25s ease;
+    }
+
+    .faq-item.active .faq-question span {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 24px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 220px;
+      padding-bottom: 20px;
+    }
+
+    /* Contact */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 40px;
+    }
+
+    .contact-info h3 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-message {
+      display: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--success);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    footer .footer-brand {
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-grid,
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 76px;
+        right: -100%;
+        width: 260px;
+        height: calc(100vh - 76px);
+        background: #0a101f;
+        border-left: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px 24px;
+        gap: 22px;
+        transition: right 0.3s ease;
+      }
+
+      .nav-links.active {
+        right: 0;
+      }
+
+      .services-grid,
+      .pricing-grid,
+      .features-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 130px 0 65px;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .contact-wrapper {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="#home" class="logo">
+        <div class="logo-icon">N</div>
+        <div>NovaMind <span>AI</span></div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">الرئيسية</a>
+        <a href="#services">الخدمات</a>
+        <a href="#about">لماذا نحن؟</a>
+        <a href="#process">آلية العمل</a>
+        <a href="#pricing">الباقات</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <a href="#contact" class="btn btn-primary" style="padding: 9px 20px;">اطلب استشارة</a>
+      </nav>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="القائمة">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          الجيل الجديد من الحلول الرقمية والذكاء الاصطناعي
+        </div>
+        <h1>
+          نبني مستقبلك الرقمي عبر
+          <span class="gradient-text">NovaMind AI</span>
+        </h1>
+        <p>
+          نحوّل أفكارك وتحديات أعمالك إلى مواقع احترافية، أنظمة برمجية ذكية، وأمن سيبراني متكامل يمنح شركتك سرعة في النمو وحماية موثوقة على مدار الساعة.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">ابدأ مشروعك الآن ←</a>
+          <a href="#services" class="btn btn-outline">استكشف خدماتنا</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3>99.9%</h3>
+            <p>استقرار وجاهزية الأنظمة</p>
+          </div>
+          <div class="stat-item">
+            <h3>24/7</h3>
+            <p>دعم ومراقبة أمنية مستمرة</p>
+          </div>
+          <div class="stat-item">
+            <h3>+50</h3>
+            <p>حل ومشروع تقني قابل للتوسع</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="dot-r"></span>
+            <span class="dot-y"></span>
+            <span class="dot-g"></span>
+          </div>
+          <div class="terminal-title">novamind-core // status</div>
+        </div>
+
+        <div class="status-list">
+          <div class="status-card">
+            <div class="status-card-info">
+              <strong>تطوير المواقع والمنصات</strong>
+              <small>أداء فائق وتجاوب كامل مع جميع الشاشات</small>
+            </div>
+            <span class="status-pill">جاهز</span>
+          </div>
+
+          <div class="status-card">
+            <div class="status-card-info">
+              <strong>أتمتة الأعمال بالذكاء الاصطناعي</strong>
+              <small>وكلاء ذكاء اصطناعي وتحليل بيانات فوري</small>
+            </div>
+            <span class="status-pill">نشط</span>
+          </div>
+
+          <div class="status-card">
+            <div class="status-card-info">
+              <strong>الحماية والأمن السيبراني</strong>
+              <small>اختبار اختراق وتأمين الخوادم والتطبيقات</small>
+            </div>
+            <span class="status-pill">محمي</span>
+          </div>
+
+          <div class="status-card">
+            <div class="status-card-info">
+              <strong>الأنظمة الإدارية المخصصة</strong>
+              <small>لوحات تحكم، فواتير، وإدارة عملاء</small>
+            </div>
+            <span class="status-pill">متصل</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="subtitle">خدماتنا الاحترافية</span>
+        <h2>حلول تقنية متكاملة تحت سقف واحد</h2>
+        <p>نصمم وننفّذ حلولاً عملية مصممة خصيصاً لزيادة المبيعات وتقليل التكاليف التشغيلية وحماية بيانات شركتك.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="card">
+          <div class="card-icon">🌐</div>
+          <h3>تطوير المواقع والمتاجر</h3>
+          <p>مواقع شركات سريعة ومتجاوبة ومتوافقة مع محركات البحث (SEO) لتعكس هوية علامتك التجارية باحترافية.</p>
+          <ul>
+            <li>تصميم عصري مخصص لجميع الأجهزة</li>
+            <li>سرعة تحميل عالية وتجربة مستخدم سلسة</li>
+            <li>ربط مباشر مع واتساب وبوابات الدفع</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3>حلول الذكاء الاصطناعي</h3>
+          <p>أتمتة المهام المتكررة وبناء مساعدين أذكياء لخدمة العملاء وتحليل البيانات لدعم قراراتك الإدارية.</p>
+          <ul>
+            <li>روبوتات محادثة ذكية لخدمة العملاء</li>
+            <li>أتمتة التقارير والردود والعمليات اليومية</li>
+            <li>تكامل مع أنظمة الشركة الحالية</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🛡️</div>
+          <h3>الأمن السيبراني والحماية</h3>
+          <p>تأمين المواقع والأنظمة من الثغرات والهجمات الإلكترونية عبر فحوصات شاملة وإجراءات حماية استباقية.</p>
+          <ul>
+            <li>تقييم الثغرات واختبار الاختراق</li>
+            <li>تأمين قواعد البيانات والصلاحيات</li>
+            <li>خطط نسخ احتياطي واستجابة للطوارئ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us Section -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="subtitle">لماذا تختار NovaMind AI؟</span>
+        <h2>نركز على النتائج الفعلية وليس مجرد الكود</h2>
+        <p>نجمع بين الهندسة البرمجية الدقيقة وفهم متطلبات السوق لبناء مشاريع مستدامة وقابلة للتوسع.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="feature-num">01</div>
+          <div>
+            <h4>تنفيذ سريع ومنظم</h4>
+            <p>نعتمد منهجية عمل واضحة بمراحل زمنية محددة تضمن لك استلام مشروعك بجودة عالية وفي الوقت المتفق عليه.</p>
+          </div>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-num">02</div>
+          <div>
+            <h4>أمان من البداية</h4>
+            <p>نطبق معايير الأمان السيبراني في كل سطر برمجي نكتبه، وليس كخطوة إضافية بعد الإطلاق.</p>
+          </div>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-num">03</div>
+          <div>
+            <h4>قابلية التوسع والنمو</h4>
+            <p>نبني الأنظمة والمواقع بطريقة مرنة تسمح بإضافة ميزات جديدة وخدمة عدد أكبر من العملاء بسهولة.</p>
+          </div>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-num">04</div>
+          <div>
+            <h4>دعم فني وشراكة مستمرة</h4>
+            <p>نبقى معك بعد إطلاق المشروع لضمان الاستقرار والتحديثات المستمرة وتطوير الحلول مع نمو أعمالك.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section id="process">
+    <div class="container">
+      <div class="section-header">
+        <span class="subtitle">آلية العمل</span>
+        <h2>أربع خطوات بسيطة لإطلاق مشروعك</h2>
+        <p>من الفكرة الأولى وحتى الإطلاق الكامل والمتابعة المستمرة بخطوات شفافة وواضحة.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step">
+          <span class="step-badge">الخطوة 1</span>
+          <h4>التحليل والاستشارة</h4>
+          <p>نستمع لمتطلباتك ونحدد الأهداف والحلول التقنية الأنسب لميزانيتك وسوقك.</p>
+        </div>
+
+        <div class="process-step">
+          <span class="step-badge">الخطوة 2</span>
+          <h4>التصميم والتخطيط</h4>
+          <p>نصمم واجهات احترافية وتجربة مستخدم مدروسة تضمن سهولة الوصول والتحويل.</p>
+        </div>
+
+        <div class="process-step">
+          <span class="step-badge">الخطوة 3</span>
+          <h4>التطوير والاختبار</h4>
+          <p>ننفذ البرمجة ونخضع الموقع أو النظام لاختبارات الأداء والأمان والتوافق.</p>
+        </div>
+
+        <div class="process-step">
+          <span class="step-badge">الخطوة 4</span>
+          <h4>الإطلاق والدعم</h4>
+          <p>ننشر مشروعك على الخادم أو الاستضافة ونقدم دعماً فنياً وتحديثات مستمرة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <span class="subtitle">الباقات والخطط</span>
+        <h2>خطط مرنة تناسب حجم أعمالك</h2>
+        <p>اختر الباقة المناسبة لانطلاقتك أو اطلب عرض سعر مخصص لمتطلبات شركتك.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <h3>باقة الانطلاقة</h3>
+            <p class="price-desc">مثالية للشركات الناشئة والأعمال التي تحتاج حضوراً رقمياً احترافياً.</p>
+            <div class="price-amount">$299 <span>/ مشروع</span></div>
+            <ul class="price-features">
+              <li>موقع تعريفي متجاوب من صفحة أو عدة أقسام</li>
+              <li>تصميم متناسق مع هوية العلامة التجارية</li>
+              <li>ربط مع نموذج تواصل وواتساب</li>
+              <li>تحسين أساسي لمحركات البحث (SEO)</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-outline">اطلب الباقة</a>
+        </div>
+
+        <div class="price-card featured">
+          <span class="popular-tag">الأكثر طلباً</span>
+          <div>
+            <h3>باقة النمو الذكي</h3>
+            <p class="price-desc">للشركات التي تسعى لدمج الذكاء الاصطناعي وأتمتة المبيعات وخدمة العملاء.</p>
+            <div class="price-amount">$699 <span>/ مشروع</span></div>
+            <ul class="price-features">
+              <li>موقع متكامل أو لوحة تحكم مخصصة</li>
+              <li>دمج مساعد ذكاء اصطناعي لخدمة العملاء</li>
+              <li>تحليلات أداء وتقارير مخصصة</li>
+              <li>فحص أمني شامل وحماية أساسية</li>
+              <li>دعم فني لمدة 3 أشهر</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-primary">ابدأ الآن</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <h3>باقة المؤسسات</h3>
+            <p class="price-desc">حلول برمجية وأمن سيبراني متكاملة مصممة خصيصاً للشركات الكبرى.</p>
+            <div class="price-amount">مخصص <span>/ حسب النطاق</span></div>
+            <ul class="price-features">
+              <li>تطوير أنظمة ERP / CRM مخصصة</li>
+              <li>اختبار اختراق وتأمين شامل للبنية التحتية</li>
+              <li>أتمتة متقدمة للعمليات والتكاملات</li>
+              <li>دعم وصيانة مخصصة على مدار الساعة</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-outline">تواصل لعرض سعر</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="subtitle">الأسئلة الشائعة</span>
+        <h2>كل ما تحتاج معرفته قبل البدء</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            كم يستغرق تنفيذ موقع الشركة؟
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            تستغرق المواقع التعريفية عادةً من 5 إلى 10 أيام عمل، بينما تعتمد الأنظمة المخصصة وحلول الذكاء الاصطناعي على حجم المشروع ومتطلباته التفصيلية.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            هل المواقع تعمل بكفاءة على الهواتف الذكية؟
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            نعم، جميع مشاريعنا تُبنى بتصميم متجاوب بالكامل (Responsive Design) لتظهر وتعمل بسرعة وسلاسة على الهواتف، الأجهزة اللوحية، وأجهزة الكمبيوتر.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            هل تقدمون خدمات الصيانة والدعم بعد التسليم؟
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            بالتأكيد. نوفر خطط دعم فني وتحديثات أمنية دورية لضمان استمرار عمل موقعك أو نظامك بكفاءة عالية دون انقطاع.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            كيف يمكنني طلب عرض سعر لمشروعي؟
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            يمكنك تعبئة نموذج التواصل بالأسفل مع نبذة بسيطة عن فكرتك، وسنقوم بالرد عليك بخطة عمل مبدئية وتكلفة تقديرية واضحة.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h3>جاهز لنقل أعمالك إلى المستوى التالي؟</h3>
+          <p>تواصل معنا الآن للحصول على استشارة تقنية مجانية ومناقشة تفاصيل مشروعك القادم.</p>
+
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <strong>البريد الإلكتروني</strong>
+              <div style="color: var(--text-muted); font-size: 0.94rem;">contact@novamind-ai.com</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">🌍</div>
+            <div>
+              <strong>نطاق العمل</strong>
+              <div style="color: var(--text-muted); font-size: 0.94rem;">خدمات رقمية عن بُعد لجميع الدول</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">⏱️</div>
+            <div>
+              <strong>وقت الاستجابة</strong>
+              <div style="color: var(--text-muted); font-size: 0.94rem;">خلال 24 ساعة عمل</div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">الاسم الكامل</label>
+            <input type="text" id="name" class="form-control" placeholder="مثال: محمد أحمد" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">البريد الإلكتروني</label>
+            <input type="email" id="email" class="form-control" placeholder="name@company.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="service">نوع الخدمة المطلوبة</label>
+            <select id="service" class="form-control">
+              <option value="website">تطوير موقع إلكتروني</option>
+              <option value="ai">حلول وأتمتة بالذكاء الاصطناعي</option>
+              <option value="security">الأمن السيبراني وحماية الأنظمة</option>
+              <option value="system">تطوير نظام برمجي مخصص</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">تفاصيل المشروع</label>
+            <textarea id="message" class="form-control" placeholder="اكتب نبذة مختصرة عن مشروعك أو احتياجك..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال الطلب</button>
+          <div class="form-message" id="formMessage">
+            تم استلام طلبك بنجاح! سيتواصل معك فريق NovaMind AI في أقرب وقت.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand">NovaMind AI</div>
+      <p>© <span id="year"></span> جميع الحقوق محفوظة لـ NovaMind AI — حلول الذكاء الاصطناعي والبرمجيات والأمن السيبراني.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    mobileToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.parentElement;
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    // Contact form feedback
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formMessage.style.display = 'block';
+      contactForm.reset();
+      setTimeout(() => {
+        formMessage.style.display = 'none';
+      }, 5000);
+    });
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+  </html>
