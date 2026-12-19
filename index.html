@@ -1,18 +1,17 @@
-index.html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NovaMind AI | إدارة الأعمال، التخطيط المالي، التسويق، والحلول التقنية</title>
+  <title>Tafah ABC Company | إدارة الأعمال، التخطيط المالي، التسويق، والحلول التقنية</title>
   <link rel="icon" type="image/jpeg" href="1797697633178.jpg">
-  <meta name="description" content="NovaMind AI — منصة شاملة لإدارة الأعمال الحقيقية، دراسات الجدوى والتخطيط المالي، التسويق والمبيعات، تطوير الأعمال، والحلول التقنية والذكية." />
+  <meta name="description" content="Tafah ABC Company — منصة شاملة لإدارة الأعمال الحقيقية، دراسات الجدوى والتخطيط المالي، التسويق والمبيعات، تطوير الأعمال، والحلول التقنية والذكية." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #070b14;
+      --bg-dark: #070d16;
       --bg-card: #0e1628;
       --bg-card-hover: #131d35;
       --border: rgba(99, 102, 241, 0.18);
@@ -42,14 +41,23 @@ index.html
 
     body {
       font-family: 'Cairo', sans-serif;
-      background-color: var(--bg-dark);
+      background-color: #070d16;
       color: var(--text-main);
       line-height: 1.75;
       overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(192, 132, 252, 0.06) 0%, transparent 45%);
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(7, 13, 22, 0.88) 0%, rgba(7, 13, 22, 0.94) 100%),
+        url("1797697633178.jpg") center / 420px repeat;
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: -1;
     }
 
     a {
@@ -75,7 +83,7 @@ index.html
       left: 0;
       right: 0;
       z-index: 1000;
-      background: rgba(7, 11, 20, 0.85);
+      background: rgba(7, 13, 22, 0.85);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -103,27 +111,27 @@ index.html
       height: 40px;
       border-radius: 11px;
       background: #070d16;
-overflow: hidden;
-border: 1px solid rgba(216, 178, 110, 0.45);
+      overflow: hidden;
+      border: 1px solid rgba(216, 178, 110, 0.45);
       display: grid;
       place-items: center;
-      color: #070b14;
+      color: #070d16;
       font-weight: 900;
       font-size: 1.2rem;
       box-shadow: 0 0 18px rgba(216, 178, 110, 0.18);
-}
+      object-fit: cover;
+    }
 
-.logo span {
-  color: #d8b26e;
-}
+    .logo span {
+      color: #d8b26e;
+    }
 
-.logo-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
- 
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
     .nav-links {
       display: flex;
@@ -160,7 +168,7 @@ border: 1px solid rgba(216, 178, 110, 0.45);
 
     .btn-primary {
       background: var(--gradient);
-      color: #070b14;
+      color: #070d16;
       box-shadow: 0 8px 25px rgba(56, 189, 248, 0.25);
     }
 
@@ -328,7 +336,7 @@ border: 1px solid rgba(216, 178, 110, 0.45);
     }
 
     .status-card {
-      background: rgba(7, 11, 20, 0.7);
+      background: rgba(7, 13, 22, 0.7);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 15px 18px;
@@ -481,7 +489,7 @@ border: 1px solid rgba(216, 178, 110, 0.45);
       height: 44px;
       border-radius: 12px;
       background: var(--gradient);
-      color: #070b14;
+      color: #070d16;
       font-weight: 900;
       font-size: 1.15rem;
       display: grid;
@@ -569,7 +577,7 @@ border: 1px solid rgba(216, 178, 110, 0.45);
       left: 50%;
       transform: translateX(-50%);
       background: var(--gradient);
-      color: #070b14;
+      color: #070d16;
       font-size: 0.8rem;
       font-weight: 800;
       padding: 4px 16px;
@@ -735,7 +743,7 @@ border: 1px solid rgba(216, 178, 110, 0.45);
       width: 100%;
       padding: 13px 16px;
       border-radius: var(--radius-sm);
-      background: rgba(7, 11, 20, 0.85);
+      background: rgba(7, 13, 22, 0.85);
       border: 1px solid var(--border);
       color: var(--text-main);
       font-family: inherit;
@@ -851,8 +859,7 @@ border: 1px solid rgba(216, 178, 110, 0.45);
     <div class="container nav-wrapper">
       <a href="#home" class="logo">
         <img src="1797697633178.jpg" alt="Tafah ABC Company" class="logo-icon">
-
-        <div>NovaMind <span>AI</span></div>
+        <div>Tafah <span>ABC</span> Company</div>
       </a>
 
       <nav class="nav-links" id="navLinks">
@@ -863,10 +870,8 @@ border: 1px solid rgba(216, 178, 110, 0.45);
         <a href="#pricing">الباقات</a>
         <a href="#faq">الأسئلة الشائعة</a>
         <a href="cybersecurity.html">الأمن السيبراني</a>
-<a href="ai_studio_code.html">الذكاء الاصطناعي</a>
+        <a href="ai_studio_code.html">الذكاء الاصطناعي</a>
         <a href="index.html">إدارة الأعمال</a>
-
-
         <a href="#contact" class="btn btn-primary" style="padding: 9px 20px;">اطلب استشارة</a>
       </nav>
 
@@ -884,7 +889,7 @@ border: 1px solid rgba(216, 178, 110, 0.45);
         </div>
         <h1>
           نبني ونطوّر أعمالك بواقعية وربحية عبر
-          <span class="gradient-text">NovaMind AI</span>
+          <span class="gradient-text">Tafah ABC Company</span>
         </h1>
         <p>
           نجمع بين إدارة الأعمال الفعلية، دراسات الجدوى، التسويق والمبيعات، وتطوير المشاريع والأنظمة التقنية لنحوّل أفكارك إلى مشاريع رابحة ومستدامة على أرض الواقع.
@@ -916,7 +921,7 @@ border: 1px solid rgba(216, 178, 110, 0.45);
             <span class="dot-y"></span>
             <span class="dot-g"></span>
           </div>
-          <div class="terminal-title">novamind-business // overview</div>
+          <div class="terminal-title">tafah-abc // overview</div>
         </div>
 
         <div class="status-list">
@@ -1039,7 +1044,7 @@ border: 1px solid rgba(216, 178, 110, 0.45);
   <section id="about">
     <div class="container">
       <div class="section-header">
-        <span class="subtitle">لماذا NovaMind AI؟</span>
+        <span class="subtitle">لماذا Tafah ABC Company؟</span>
         <h2>منهجية عملية تدمج الواقع التجاري بالحلول الحديثة</h2>
         <p>ننظر لمشروعك ككيان تجاري متكامل يسعى للنجاح والربحية الفعلية، وليس كمجرد صفحة ويب أو أداة تقنية معزولة.</p>
       </div>
@@ -1241,7 +1246,7 @@ border: 1px solid rgba(216, 178, 110, 0.45);
             <div class="contact-icon">📧</div>
             <div>
               <strong>البريد الإلكتروني</strong>
-              <div style="color: var(--text-muted); font-size: 0.94rem;">contact@novamind-ai.com</div>
+              <div style="color: var(--text-muted); font-size: 0.94rem;">contact@tafah-abc.com</div>
             </div>
           </div>
 
@@ -1292,7 +1297,7 @@ border: 1px solid rgba(216, 178, 110, 0.45);
 
           <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال الطلب</button>
           <div class="form-message" id="formMessage">
-            تم استلام طلبك بنجاح! سيتواصل معك فريق NovaMind AI في أقرب وقت.
+            تم استلام طلبك بنجاح! سيتواصل معك فريق Tafah ABC Company في أقرب وقت.
           </div>
         </form>
       </div>
@@ -1302,8 +1307,8 @@ border: 1px solid rgba(216, 178, 110, 0.45);
   <!-- Footer -->
   <footer>
     <div class="container">
-      <div class="footer-brand">NovaMind AI</div>
-      <p>© <span id="year"></span> جميع الحقوق محفوظة لـ NovaMind AI — إدارة الأعمال، التخطيط المالي، التسويق، والحلول التقنية.</p>
+      <div class="footer-brand">Tafah ABC Company</div>
+      <p>© <span id="year"></span> جميع الحقوق محفوظة لـ Tafah ABC Company — إدارة الأعمال، التخطيط المالي، التسويق، والحلول التقنية.</p>
     </div>
   </footer>
 
